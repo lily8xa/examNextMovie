@@ -1,6 +1,22 @@
-export default function Home() {
+import {Menu} from "@/src/components/menu/Menu";
+import Movies from "../components/movies/Movies";
+import {Suspense} from "react";
+interface HomePageProps {
+    searchParams: Promise<{
+        page?: string;
+        sort_by?: string;
+        genre?: string;
+    }>;
+}
+
+export default function Home({ searchParams }: HomePageProps) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+    <div>
+        <Menu/>
+        <Suspense fallback={<p>Loading...</p>}>
+            <Movies searchParams={searchParams} />
+        </Suspense>
+
 
     </div>
   );
