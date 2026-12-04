@@ -1,4 +1,4 @@
-import {GenreType, MoviesResponseType} from "@/src/models/MovieType";
+import {GenreType, MovieDetailsType, MoviesResponseType} from "@/src/models/MovieType";
 
 const baseUrl=process.env.TMDB_BASE_URL
 const token=process.env.TMDB_ACCESS_TOKEN
@@ -22,6 +22,7 @@ export const getMovies=async (page:string='1',sortBy:string='popularity.desc',ge
     return await response.json();
 };
 export const getGenres=async ():Promise<GenreType[]>=>{
+    "use cache";
     const response=await fetch(`${baseUrl}/3/genre/movie/list`, {
         method:"GET",
         headers
@@ -31,4 +32,14 @@ export const getGenres=async ():Promise<GenreType[]>=>{
     }
     const data: { genres: GenreType[] } = await response.json();
     return data.genres;
+}
+export const getMoviesById=async (id:string):Promise<MovieDetailsType>=>{
+    const response=await fetch(`${baseUrl}/3/movie/${id}`, {
+        method:"GET",
+        headers
+    })
+    if (!response.ok){
+        throw new Error(`No movies ${response.status}`);
+    }
+    return await response.json();
 }

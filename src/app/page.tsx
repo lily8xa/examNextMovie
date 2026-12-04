@@ -1,6 +1,7 @@
 import {Menu} from "@/src/components/menu/Menu";
 import Movies from "../components/movies/Movies";
 import {Suspense} from "react";
+
 interface HomePageProps {
     searchParams: Promise<{
         page?: string;

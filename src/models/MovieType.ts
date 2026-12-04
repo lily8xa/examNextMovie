@@ -1,6 +1,6 @@
 export type MovieType={
     adult: boolean,
-    backdrop_path: string,
+    backdrop_path: string | null,
     genre_ids:number[],
     id: number,
     title: string,
@@ -25,4 +25,10 @@ export type MoviesResponseType ={
 export type GenreType ={
     id: number;
     name: string;
+}
+export interface MovieDetailsType extends MovieType {
+    genres: GenreType[];
+    runtime: number;
+    tagline: string;
+    status: string;
 }

@@ -1,10 +1,21 @@
 import {FC} from "react";
-import {MovieType} from "@/src/models/MovieType";
+import {GenreType, MovieType} from "@/src/models/MovieType";
+import {PosterPreview} from "@/src/components/posterPreview/PosterPreview";
+import {Genres} from "@/src/components/genres/Genres";
+import {StarsRating} from "@/src/components/starsReting/StarsRating";
+import Link from "next/link";
+interface MovieCardProps extends MovieType {
+    allGenres: GenreType[];
+}
 
-export const Movie:FC<MovieType> = ({id,title,genre_ids}) => {
+export const Movie:FC<MovieCardProps> = ({id,title,genre_ids,poster_path,allGenres,vote_average,release_date}) => {
     return (
-        <div><h1>{title}{id}</h1>
-        <div>{genre_ids.map((genre,index)=><p key={index}>{genre}</p>)}</div>
+        <div><Link href={`/movie/${id}`}>
+            <PosterPreview title={title} posterPath={poster_path}/>
+            <StarsRating rating={vote_average}/>
+            <h1>{title}</h1>
+            <p>Release-{release_date}</p>
+        <div><Genres genreIds={genre_ids} allGenres={allGenres}/></div></Link>
         </div>
     );
 };
