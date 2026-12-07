@@ -4,16 +4,21 @@ interface PaginationProps {
     totalPages: number;
     currentSort: string;
     currentGenre: string;
+    currentQuery?: string;
 }
 
-export const Pagination = ({currentPage,totalPages,currentSort,currentGenre,}: PaginationProps) => {
+export const Pagination = ({currentPage,totalPages,currentSort,currentGenre,currentQuery}: PaginationProps) => {
     const maxPages = Math.min(totalPages, 500);
 
     const createPageUrl = (pageNumber: number) => {
         const urlParams = new URLSearchParams();
+        if(currentQuery){
+            urlParams.set("query", currentQuery);
+        }else {
 
-        if (currentSort) urlParams.set("sort_by", currentSort);
-        if (currentGenre) urlParams.set("genre", currentGenre);
+            if (currentSort) urlParams.set("sort_by", currentSort);
+            if (currentGenre) urlParams.set("genre", currentGenre);
+        }
         urlParams.set("page", String(pageNumber));
         return `/?${urlParams.toString()}`;
     };

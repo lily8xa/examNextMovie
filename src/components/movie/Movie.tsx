@@ -6,11 +6,14 @@ import {StarsRating} from "@/src/components/starsReting/StarsRating";
 import Link from "next/link";
 interface MovieCardProps extends MovieType {
     allGenres: GenreType[];
+    queryString?:string;
 }
 
-export const Movie:FC<MovieCardProps> = ({id,title,genre_ids,poster_path,allGenres,vote_average,release_date}) => {
+export const Movie:FC<MovieCardProps> =
+    ({id,title,genre_ids,poster_path,allGenres,vote_average,release_date,queryString}) => {
+        const href = queryString ? `/movie/${id}?${queryString}` : `/movie/${id}`;
     return (
-        <div><Link href={`/movie/${id}`}>
+        <div><Link href={href}>
             <PosterPreview title={title} posterPath={poster_path}/>
             <StarsRating rating={vote_average}/>
             <h1>{title}</h1>

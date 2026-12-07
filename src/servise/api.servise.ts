@@ -43,3 +43,13 @@ export const getMoviesById=async (id:string):Promise<MovieDetailsType>=>{
     }
     return await response.json();
 }
+export const searchByName=async (query: string, page: string = "1"):Promise<MoviesResponseType>=>{
+    const response=await fetch(`${baseUrl}/3/search/movie?query=${encodeURIComponent(query)}&page=${page}`, {
+        method:"GET",
+        headers
+    })
+    if(!response.ok){
+        throw new Error(`No movies ${response.status}`);
+    }
+    return await response.json();
+}
