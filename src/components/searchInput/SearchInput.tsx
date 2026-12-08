@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import './SearchInput.css'
 
 export const SearchInput = () => {
     const router = useRouter();
@@ -33,9 +34,9 @@ export const SearchInput = () => {
 
     return (
         <div>
-            <input type="text" value={text} onChange={(e) => setText(e.target.value)}
+            <input className={'movie-search-input'} type="text" value={text} onChange={(e) => setText(e.target.value)}
                 placeholder="Search movies by title..."/>
-            {text && (<button onClick={() => setText("")} type="button">✕</button>
+            {text && (<button className={'input-button'} onClick={() => setText("")} type="button">✕</button>
             )}
         </div>
     );

@@ -1,0 +1,31 @@
+.movie-search-input {
+    width: 700px;
+    padding: 14px 20px 14px 50px;
+    font-size: 30px;
+    color: #ffffff;
+    background-color: rgba(31, 40, 51, 0.51);
+    border: 2px solid transparent;
+    border-radius: 20px;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.movie-search-input::placeholder {
+    color: #97ed46;
+    opacity: 0.7;
+}
+.movie-search-input:focus {
+    background-color: rgba(11, 12, 16, 0.73);
+    border-color: #2d4217;
+    box-shadow: 0 0 15px rgb(97, 174, 26);
+}
+.input-button{
+    background-color: rgba(11, 12, 16, 0.73);
+    border-color: #2d4217;
+    box-shadow: 0 0 15px rgb(97, 174, 26);
+    color: white;
+    height: 50px;
+    border-radius: 30px;
+}

@@ -1,0 +1,11 @@
+.main-mov{
+    background: rgba(36, 239, 36, 0.53);
+    border-radius: 30px;
+    margin: 50px;
+    padding: 50px;
+}
+.section-movie{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}

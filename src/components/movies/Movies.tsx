@@ -3,6 +3,7 @@ import {getGenres, getMovies, searchByName} from "@/src/servise/api.servise";
 import {Pagination} from "@/src/components/pagination/Pagination";
 import {SortPanel} from "@/src/components/sortPanel/SortPanel";
 import {MovieType} from "@/src/models/MovieType";
+import './Movies.css'
 
 export interface HomeProps {
     searchParams: Promise<{
@@ -30,12 +31,12 @@ export default async function Home({ searchParams }: HomeProps) {
         getGenres(),
     ]);
     return (
-        <div>
+        <div className={'main-mov'}>
             <SortPanel currentGenre={currentGenre} />
-            <section>
+            <div className={'section-movie'}>
                 {moviesData.results.length > 0 ? (moviesData.results.map((movie: MovieType) => (
                         <Movie key={movie.id}{...movie} allGenres={genres} queryString={queryString}/>))) : (<p>No movies found for "{currentQuery}"</p>)}
-            </section>
+            </div>
             <Pagination currentPage={currentPage} totalPages={moviesData.total_pages} currentSort={currentSort} currentGenre={currentGenre} currentQuery={currentQuery}/>
         </div>
     );

@@ -1,0 +1,13 @@
+.main-cabinet {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    font-size: 20px;
+    padding:0 30px ;
+}
+.avatar{
+    height: 90px;
+    width: 90px;
+    border-radius: 50px;
+}

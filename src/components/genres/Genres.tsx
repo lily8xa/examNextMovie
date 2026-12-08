@@ -1,4 +1,5 @@
 import {GenreType} from "@/src/models/MovieType";
+import './Genres.css'
 
 interface GenreBadgeProps {
     genreIds: number[];

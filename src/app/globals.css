@@ -1,8 +1,42 @@
-/*@import "../../node_modules/tailwindcss/dist/lib.d.mts";*/
+@import "tailwindcss";
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-image: url('../images/forest.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    list-style-type: none;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 500;
+        transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    a:hover {
+        color: #95ff2a;
+        transform: scale(1.2);
+        text-shadow: #2d4217 1px 1px 1px;
+    }
+
+    a:active {
+        transform: scale(0.98);
+    }
 
 /*:root {*/
-/*  --background: #ffffff;*/
-/*  --foreground: #171717;*/
+/*    margin: 0;*/
+/*    padding: 0;*/
+/*    min-height: 100vh;*/
+/*    background-image: url('./images/forest.jpg');*/
+/*    background-size: cover;*/
+/*    background-position: center;*/
+/*    background-repeat: no-repeat;*/
+/*    background-attachment: fixed;*/
 /*}*/
 
 /*@theme inline {*/
