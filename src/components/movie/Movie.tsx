@@ -19,7 +19,7 @@ export const Movie:FC<MovieCardProps> =
             <StarsRating rating={vote_average}/>
             <h1>{title}</h1>
             <p>Release-{release_date}</p>
-        <div><Genres genreIds={genre_ids} allGenres={allGenres}/></div></Link>
+        <div>Genres: <Genres genreIds={genre_ids} allGenres={allGenres}/></div></Link>
         </div>
     );
 };

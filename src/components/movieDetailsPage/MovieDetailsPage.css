@@ -3,6 +3,7 @@
     border-radius: 30px;
     margin: 50px;
     padding: 50px;
+    font-size: 30px;
 }
 .details-movie img{
     height: 300px;
@@ -11,5 +12,4 @@
     font-size: 30px;
     color: white;
     padding: 30px;
-
 }

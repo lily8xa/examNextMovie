@@ -11,6 +11,6 @@ export const Genres = ({ genreIds, allGenres }: GenreBadgeProps) => {
             .map((genre) => genre.name)
             .join(", ");
     return (
-        <div><span>{movieGenres || "no genre name"}</span></div>
+        <div><span className={'main-genre'}>{movieGenres || "no genre name"}</span></div>
     );
 };
