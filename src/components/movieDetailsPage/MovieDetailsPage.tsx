@@ -3,14 +3,15 @@ import {MovieDetailsType} from "@/src/models/MovieType";
 import {PosterPreview} from "@/src/components/posterPreview/PosterPreview";
 import Link from "next/link";
 import {StarsRating} from "@/src/components/starsReting/StarsRating";
+import './MovieDetailsPage.css'
 type Props = MovieDetailsType & {
     backUrl: string;
-
 };
 
 const MovieDetailsPage:FC<Props> = async ({backUrl,overview,title,backdrop_path,release_date,original_language,tagline,genres,vote_average,runtime}) => {
     return (
-        <div><div><Link href={backUrl}>← Back</Link>
+        <div className={'details-movie'}>
+            <div><Link href={backUrl}>← Back</Link>
             <PosterPreview title={title} posterPath={backdrop_path}/>
             <StarsRating rating={vote_average} />
             <div>
@@ -24,9 +25,7 @@ const MovieDetailsPage:FC<Props> = async ({backUrl,overview,title,backdrop_path,
                 <h3>#{tagline}</h3>
                 <p>Runtime: {runtime} min</p>
                 <h2>{overview}</h2>
-
             </div>
-
         </div>
     );
 };

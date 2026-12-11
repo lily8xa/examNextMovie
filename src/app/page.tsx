@@ -14,7 +14,7 @@ export default function Home({ searchParams }: HomePageProps) {
   return (
     <div>
         <Menu/>
-        <Suspense fallback={<p>Loading...</p>}>
+        <Suspense fallback={<p className={'loading'}>Loading...</p>}>
             <Movies searchParams={searchParams} />
         </Suspense>
 

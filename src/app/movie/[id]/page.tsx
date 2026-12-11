@@ -17,13 +17,12 @@ const MovieContent = async ({params,searchParams}:MovieDetailsPageProps) => {
     const query = urlParams.toString();
     const backUrl = query ? `/?${query}` : "/";
     const movie=await getMoviesById(id);
-    console.log(movie)
     return <MovieDetailsPage {...movie} backUrl={backUrl}/>;
 };
 
 const DetailsPage = ({ params,searchParams}: MovieDetailsPageProps) => {
     return (
-        <Suspense fallback={<p>Loading movie details...</p>}>
+        <Suspense fallback={<p className={'loading'}>Loading movie details...</p>}>
             <MovieContent params={params} searchParams={searchParams}/>
         </Suspense>
     );

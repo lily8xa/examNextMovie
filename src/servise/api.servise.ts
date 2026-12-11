@@ -15,7 +15,6 @@ export const getMovies=async (page:string='1',sortBy:string='popularity.desc',ge
         method: "GET",
         headers,
     });
-    console.log(response);
     if (!response.ok) {
         throw new Error(`No movies ${response.status}`);
     }

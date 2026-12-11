@@ -1,0 +1,15 @@
+.details-movie{
+    background: rgba(36, 239, 36, 0.53);
+    border-radius: 30px;
+    margin: 50px;
+    padding: 50px;
+}
+.details-movie img{
+    height: 300px;
+}
+.loading{
+    font-size: 30px;
+    color: white;
+    padding: 30px;
+
+}

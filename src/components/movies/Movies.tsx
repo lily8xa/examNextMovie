@@ -35,7 +35,7 @@ export default async function Home({ searchParams }: HomeProps) {
             <SortPanel currentGenre={currentGenre} />
             <div className={'section-movie'}>
                 {moviesData.results.length > 0 ? (moviesData.results.map((movie: MovieType) => (
-                        <Movie key={movie.id}{...movie} allGenres={genres} queryString={queryString}/>))) : (<p>No movies found for "{currentQuery}"</p>)}
+                        <Movie key={movie.id}{...movie} allGenres={genres} queryString={queryString}/>))) : (<p className={'loading'}>No movies found for "{currentQuery}"</p>)}
             </div>
             <Pagination currentPage={currentPage} totalPages={moviesData.total_pages} currentSort={currentSort} currentGenre={currentGenre} currentQuery={currentQuery}/>
         </div>

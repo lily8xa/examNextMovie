@@ -10,7 +10,7 @@ export const Menu = () => {
             <Link className={'my-movie'} href="/"> My Movie</Link></li>
             <li>
                 <Link href="/genres">Genres</Link></li>
-            <Suspense fallback={<p>Loading...</p>}>
+            <Suspense fallback={<p className={'loading'}>Loading...</p>}>
                 <SearchInput/>
             </Suspense>
             <MyCabinet/>

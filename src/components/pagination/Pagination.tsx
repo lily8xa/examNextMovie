@@ -1,4 +1,5 @@
 import Link from "next/link";
+import './Pagination.css'
 interface PaginationProps {
     currentPage: number;
     totalPages: number;
@@ -15,7 +16,6 @@ export const Pagination = ({currentPage,totalPages,currentSort,currentGenre,curr
         if(currentQuery){
             urlParams.set("query", currentQuery);
         }else {
-
             if (currentSort) urlParams.set("sort_by", currentSort);
             if (currentGenre) urlParams.set("genre", currentGenre);
         }
@@ -23,7 +23,7 @@ export const Pagination = ({currentPage,totalPages,currentSort,currentGenre,curr
         return `/?${urlParams.toString()}`;
     };
     return (
-        <div>
+        <div className={'main-pagination'}>
             {currentPage > 1 && (<Link href={createPageUrl(currentPage - 1)}>← Previous</Link>)}
             <span>
                 Page <strong>{currentPage}</strong> of {maxPages}
